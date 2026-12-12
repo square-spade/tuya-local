@@ -99,11 +99,11 @@ entities:
         optional: true
         name: option
         mapping:
-          - dps_val: 5_2
+          - dps_val: "5_2"
             value: Weekdays+Weekend
-          - dps_val: 6_1
+          - dps_val: "6_1"
             value: Mon-Sat+Sun
-          - dps_val: 7
+          - dps_val: "7"
             value: Daily
   - entity: binary_sensor
     name: Manual override
@@ -212,6 +212,16 @@ entities:
           - dps_val: f
             value: F
           - value: C
+  - entity: text
+    translation_key: schedule
+    category: config
+    hidden: true
+    dps:
+      - id: 71
+        type: base64
+        optional: true
+        name: value
+
 # 104: sencer_c (sic) value "in", range unknown but probably same as 101?
 # 105/107: Home temperature, not sure if it is a setting or sensor
 # 112/113: Cook temperature, not sure what this is for (bad translation?)

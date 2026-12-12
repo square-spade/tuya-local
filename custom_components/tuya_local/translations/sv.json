@@ -126,6 +126,12 @@
             }
         }
     },
+    "issues": {
+        "deprecated_camera_platform": {
+            "title": "The Tuya Local camera platform is deprecated",
+            "description": "The Tuya Local camera platform is deprecated and will be removed in a future release. Please change the config {config_filename} to use separate low-level entities for each control (switch, select, event etc)."
+        }
+    },
     "entity": {
         "binary_sensor": {
             "direction": {
@@ -156,6 +162,7 @@
                             "chamber_low_temperature": "Kammare låg temperatur",
                             "chamber_overheat": "Kammare överhettad",
                             "communication_error": "Kommunikationsfel",
+                            "door_open": "Dörr öppen",
                             "drain_blocked": "Avlopp blockerat",
                             "evaporation_tray_low_temperature": "Förångningstråg låg temperatur",
                             "evaporation_tray_overheat": "Förångningstråg överhettad",
@@ -163,6 +170,8 @@
                             "firewall_sensor_fault": "Brandväggssensorfel",
                             "gas_leak": "Gasläcka",
                             "heating_fault": "Värmefel",
+                            "high_temperature": "Hög temperatur",
+                            "low_temperature": "Låg temperatur",
                             "no_water": "Inget vatten",
                             "ok": "OK",
                             "overflow": "Överflöd",
@@ -212,6 +221,13 @@
                 "state": {
                     "off": "OK",
                     "on": "Låg"
+                }
+            },
+            "water_flow": {
+                "name": "Vattenflöde",
+                "state": {
+                    "off": "Blockerat",
+                    "on": "Flöde"
                 }
             }
         },
@@ -347,6 +363,19 @@
                     }
                 }
             },
+            "fireplace": {
+                "name": "Öppen spis",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "low": "Låg",
+                            "medium": "Medel",
+                            "high": "Hög",
+                            "flame_only": "Endast låga"
+                        }
+                    }
+                }
+            },
             "heater": {
                 "name": "Värmare",
                 "state_attributes": {
@@ -444,6 +473,7 @@
                             "medium": "Medel",
                             "high": "Hög",
                             "strong": "Stark",
+                            "fresh": "Fräsch",
                             "displayoff": "Display av"
                         }
                     }
@@ -681,6 +711,7 @@
                     "english_child": "English (Child)",
                     "french": "Français",
                     "german": "Deutsch",
+                    "hungarian": "Magyar",
                     "italian": "Italiano",
                     "japanese": "日本語",
                     "korean": "한국어",
@@ -695,7 +726,15 @@
                     "romanian": "Română",
                     "slovak": "Slovenčina",
                     "thai": "ไทย",
-                    "vietnamese": "Tiếng Việt"
+                    "vietnamese": "Tiếng Việt",
+                    "english_au": "English (Australia)",
+                    "english_ca": "English (Canada)",
+                    "english_in": "English (India)",
+                    "english_us": "English (United States)",
+                    "french_ca": "Français (Canada)",
+                    "hindi": "हिंदी",
+                    "spanish_us": "Español (Estados Unidos)",
+                    "off": "Av"
                 }
             },
             "light_mode": {
@@ -706,7 +745,21 @@
                     "state": "Läge",
                     "locator": "Lokaliserare",
                     "auto": "Auto",
-                    "flash": "Blinka"
+                    "flash": "Blinka",
+                    "breathe": "Andas",
+                    "random": "Slumpmässig",
+                    "color": "Färg",
+                    "favorite": "Favorit",
+                    "multi_color": "Flerfärg",
+                    "custom": "Anpassad",
+                    "mode_1": "Läge 1",
+                    "mode_2": "Läge 2",
+                    "mode_3": "Läge 3",
+                    "door": "Dörr",
+                    "24h": "24 timmar",
+                    "30m": "30 minuter",
+                    "1m": "1 minut"
+                    
                 }
             },
             "mopping": {
@@ -796,6 +849,7 @@
                     "cancel": "Avbryt",
                     "continuous": "Kontinuerlig",
                     "custom": "Anpassad",
+                    "immediate": "Omedelbar",
                     "5s": "5 sekunder",
                     "10s": "10 sekunder",
                     "15s": "15 sekunder",
@@ -872,7 +926,10 @@
                     "10d": "10 dagar",
                     "30d": "30 dagar",
                     "60d": "60 dagar",
+                    "80d": "80 dagar",
                     "90d": "90 dagar",
+                    "100d": "100 dagar",
+                    "120d": "120 dagar",
                     "160d": "160 dagar",
                     "365d": "365 dagar"
                 }

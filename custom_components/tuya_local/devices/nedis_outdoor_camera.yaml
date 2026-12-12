@@ -34,32 +34,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_record, event_motion, switch_motion_detection
-    dps:
-      - id: 115
-        name: snapshot
-        type: base64
-        optional: true
-        sensitive: true
-      - id: 134
-        name: motion_enable
-        type: boolean
-        optional: true
-        mapping:
-          - dps_val: null
-            value: false
-            hidden: true
-      - id: 150
-        name: record
-        type: boolean
-        optional: true
-        mapping:
-          - dps_val: null
-            value: false
-            hidden: true
   - entity: light
     translation_key: indicator
     category: config
@@ -209,13 +183,10 @@ entities:
         type: string
         name: option
         mapping:
-          - dps_val: 0
+          - dps_val: "0"
             value: Low
-          - dps_val: 1
+          - dps_val: "1"
             value: High
-          - dps_val: null
-            value: Unknown
-            hidden: true
   - entity: select
     translation_key: recording_mode
     category: config

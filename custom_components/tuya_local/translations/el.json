@@ -126,6 +126,12 @@
             }
         }
     },
+    "issues": {
+        "deprecated_camera_platform": {
+            "title": "Η πλατφόρμα κάμερας Tuya Local είναι παρωχημένη",
+            "description": "Η πλατφόρμα κάμερας Tuya Local είναι παρωχημένη και θα αφαιρεθεί σε μελλοντική έκδοση. Παρακαλώ αλλάξτε το αρχείο ρυθμίσεων {config_filename} για να χρησιμοποιήσετε ξεχωριστές οντότητες χαμηλού επιπέδου για κάθε έλεγχο (διακόπτης, επιλογή, συμβάν κ.λπ.)."
+        }
+    },
     "entity": {
         "binary_sensor": {
             "direction": {
@@ -156,6 +162,7 @@
                             "chamber_low_temperature": "Χαμηλή θερμοκρασία θαλάμου",
                             "chamber_overheat": "Υπερθέρμανση θαλάμου",
                             "communication_error": "Σφάλμα επικοινωνίας",
+                            "door_open": "Ανοιχτή πόρτα",
                             "drain_blocked": "Φραγμένη αποχέτευση",
                             "evaporation_tray_low_temperature": "Χαμηλή θερμοκρασία δίσκου εξάτμισης",
                             "evaporation_tray_overheat": "Υπερθέρμανση δίσκου εξάτμισης",
@@ -163,6 +170,8 @@
                             "firewall_sensor_fault": "Σφάλμα αισθητήρα firewall",
                             "gas_leak": "Διαρροή αερίου",
                             "heating_fault": "Σφάλμα θέρμανσης",
+                            "high_temperature": "Υψηλή θερμοκρασία",
+                            "low_temperature": "Χαμηλή θερμοκρασία",
                             "no_water": "Χωρίς νερό",
                             "ok": "OK",
                             "overflow": "Υπερχείλιση",
@@ -212,6 +221,13 @@
                 "state": {
                     "off": "OK",
                     "on": "Χαμηλή στάθμη"
+                }
+            },
+            "water_flow": {
+                "name": "Ροή νερού",
+                "state": {
+                    "off": "Μπλοκαρισμένη ροή",
+                    "on": "Κανονική ροή"
                 }
             }
         },
@@ -347,6 +363,19 @@
                     }
                 }
             },
+            "fireplace": {
+                "name": "Τζάκι",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "low": "Χαμηλή",
+                            "medium": "Μεσαία",
+                            "high": "Υψηλή",
+                            "flame_only": "Μόνο φλόγα"
+                        }
+                    }
+                }
+            },
             "heater": {
                 "name": "Θέρμανση",
                 "state_attributes": {
@@ -444,6 +473,7 @@
                             "medium": "Μεσαία",
                             "high": "Υψηλή",
                             "strong": "Δυνατή",
+                            "fresh": "Φρέσκια",
                             "displayoff": "Σβήσιμο οθόνης"
                         }
                     }
@@ -681,6 +711,7 @@
                     "english_child": "English (Child)",
                     "french": "Français",
                     "german": "Deutsch",
+                    "hungarian": "Magyar",
                     "italian": "Italiano",
                     "japanese": "日本語",
                     "korean": "한국어",
@@ -695,7 +726,15 @@
                     "romanian": "Română",
                     "slovak": "Slovenčina",
                     "thai": "ไทย",
-                    "vietnamese": "Tiếng Việt"
+                    "vietnamese": "Tiếng Việt",
+                    "english_au": "English (Australia)",
+                    "english_ca": "English (Canada)",
+                    "english_in": "English (India)",
+                    "english_us": "English (United States)",
+                    "french_ca": "Français (Canada)",
+                    "hindi": "हिंदी",
+                    "spanish_us": "Español (Estados Unidos)",
+                    "off": "Απενεργοποίηση"
                 }
             },
             "light_mode": {
@@ -706,7 +745,20 @@
                     "state": "Κατάσταση",
                     "locator": "Εντοπισμός",
                     "auto": "Αυτόματο",
-                    "flash": "Φλας"
+                    "flash": "Φλας",
+                    "breathe": "Αναπνοή",
+                    "random": "Τυχαίο",
+                    "color": "Χρώμα",
+                    "favorite": "Αγαπημένο",
+                    "multi_color": "Πολύχρωμο",
+                    "custom": "Προσαρμοσμένο",
+                    "mode_1": "Λειτουργία 1",
+                    "mode_2": "Λειτουργία 2",
+                    "mode_3": "Λειτουργία 3",
+                    "door": "Πόρτα",
+                    "24h": "24 ώρες",
+                    "30m": "30 λεπτά",
+                    "1m": "1 λεπτό"
                 }
             },
             "mopping": {
@@ -796,6 +848,7 @@
                     "cancel": "Ακύρωση",
                     "continuous": "Συνεχής",
                     "custom": "Προσαρμοσμένο",
+                    "immediate": "Άμεση",
                     "5s": "5 δευτερόλεπτα",
                     "10s": "10 δευτερόλεπτα",
                     "15s": "15 δευτερόλεπτα",
@@ -872,7 +925,10 @@
                     "10d": "10 ημέρες",
                     "30d": "30 ημέρες",
                     "60d": "60 ημέρες",
+                    "80d": "80 ημέρες",
                     "90d": "90 ημέρες",
+                    "100d": "100 ημέρες",
+                    "120d": "120 ημέρες",
                     "160d": "160 ημέρες",
                     "365d": "365 ημέρες"
                 }

@@ -126,6 +126,12 @@
             }
         }
     },
+    "issues": {
+        "deprecated_camera_platform": {
+            "title": "ٹویا لوکل کیمرا پلیٹ فارم اب پرانا ہو گیا ہے",
+            "description": "ٹویا لوکل کیمرا پلیٹ فارم اب پرانا ہو گیا ہے اور مستقبل کے ریلیز میں ہٹا دیا جائے گا۔ براہ کرم config {config_filename} کو تبدیل کریں تاکہ ہر کنٹرول (سوئچ، سلیکٹ، ایونٹ وغیرہ) کے لیے الگ الگ کم سطح کی انٹیٹیز استعمال کی جا سکیں۔"
+        }
+    },
     "entity": {
         "binary_sensor": {
             "direction": {
@@ -156,6 +162,7 @@
                             "chamber_low_temperature": "چیمبر کم درجہ حرارت",
                             "chamber_overheat": "چیمبر اوور ہیٹ",
                             "communication_error": "رابطہ کی خرابی",
+                            "door_open": "دروازہ کھلا ہے",
                             "drain_blocked": "ڈرین بلاک",
                             "evaporation_tray_low_temperature": "ایواپریشن ٹرے کم درجہ حرارت",
                             "evaporation_tray_overheat": "ایواپریشن ٹرے اوور ہیٹ",
@@ -163,6 +170,8 @@
                             "firewall_sensor_fault": "فائر وال سینسر کی خرابی",
                             "gas_leak": "گیس لیک",
                             "heating_fault": "ہیٹنگ کی خرابی",
+                            "high_temperature": "زیادہ درجہ حرارت",
+                            "low_temperature": "کم درجہ حرارت",
                             "no_water": "پانی نہیں",
                             "ok": "اوکے",
                             "overflow": "اوور فلو",
@@ -212,6 +221,13 @@
                 "state": {
                     "off": "اوکے",
                     "on": "کم"
+                }
+            },
+            "water_flow": {
+                "name": "پانی کا بہاؤ",
+                "state": {
+                    "off": "بند",
+                    "on": "آن"
                 }
             }
         },
@@ -347,6 +363,19 @@
                     }
                 }
             },
+            "fireplace": {
+                "name": "چمنی",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "low": "کم",
+                            "medium": "درمیانہ",
+                            "high": "زیادہ",
+                            "flame_only": "صرف شعلہ"
+                        }
+                    }
+                }
+            },
             "heater": {
                 "name": "ہیٹر",
                 "state_attributes": {
@@ -444,6 +473,7 @@
                             "medium": "درمیانہ",
                             "high": "زیادہ",
                             "strong": "مضبوط",
+                            "fresh": "تازه",
                             "displayoff": "ڈسپلے آف"
                         }
                     }
@@ -681,6 +711,7 @@
                     "english_child": "English (Child)",
                     "french": "Français",
                     "german": "Deutsch",
+                    "hungarian": "Magyar",
                     "italian": "Italiano",
                     "japanese": "日本語",
                     "korean": "한국어",
@@ -695,7 +726,15 @@
                     "romanian": "Română",
                     "slovak": "Slovenčina",
                     "thai": "ไทย",
-                    "vietnamese": "Tiếng Việt"
+                    "vietnamese": "Tiếng Việt",
+                    "english_au": "English (Australia)",
+                    "english_ca": "English (Canada)",
+                    "english_in": "English (India)",
+                    "english_us": "English (United States)",
+                    "french_ca": "Français (Canada)",
+                    "hindi": "हिंदी",
+                    "spanish_us": "Español (Estados Unidos)",
+                    "off": "آف"
                 }
             },
             "light_mode": {
@@ -706,7 +745,20 @@
                     "state": "حالت",
                     "locator": "لوکیٹر",
                     "auto": "خود کار",
-                    "flash": "فلیش"
+                    "flash": "فلیش",
+                    "breathe": "سانس لینا",
+                    "random": "بے ترتیب",
+                    "color": "رنگ",
+                    "favorite": "پسندیدہ",
+                    "multi_color": "کئی رنگ",
+                    "custom": "اپنی مرضی",
+                    "mode_1": "موڈ 1",
+                    "mode_2": "موڈ 2",
+                    "mode_3": "موڈ 3",
+                    "door": "دروازہ",
+                    "24h": "24 گھنٹے",
+                    "30m": "30 منٹ",
+                    "1m": "1 منٹ"
                 }
             },
             "mopping": {
@@ -796,6 +848,7 @@
                     "cancel": "منسوخ کریں",
                     "continuous": "مسلسل",
                     "custom": "اپنی مرضی",
+                    "immediate": "فوری",
                     "5s": "5 سیکنڈ",
                     "10s": "10 سیکنڈ",
                     "15s": "15 سیکنڈ",
@@ -872,7 +925,10 @@
                     "10d": "10 دن",
                     "30d": "30 دن",
                     "60d": "60 دن",
+                    "80d": "80 دن",
                     "90d": "90 دن",
+                    "100d": "100 دن",
+                    "120d": "120 دن",
                     "160d": "160 دن",
                     "365d": "365 دن"
                 }

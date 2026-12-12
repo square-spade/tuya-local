@@ -28,9 +28,7 @@ recommended that listings are created for both.
 In addition to the id, the `manufacturer`, `model` and `model_id` (if
 the model has both a name and a more code like id) can be listed here.
 In future the intention is to display these in the Device info panel
-for the device. The `name` can also be overridden here with a more
-specific name to be used in future in place of the generic name at the
-top of the config.
+for the device.
 
 ### `entities`
 
@@ -603,18 +601,6 @@ device detection unless set to optional. A value of true will be sent
 for a button press, map this to the desired dps_val if a different
 value is required.
 
-### `camera` *deprecated*
-
-As cameras are not well supported locally, forcing them into a camera entity does not give good results, instead use switch entities for the controls, and event entities for "snapshots" (which usually contain URLs to fetch the image but need some unknown authentication).
-
-- **motion_enable** (optional, boolean) a dp that enables and disables motion detection features built into the camera.
-- **record** (optional, boolean) a dp that turns reecording on and off.
-- **snapshot** (optional, base64 string) a dp that returns a snapshot image.
-from the camera.
-- **switch** (optional, boolean) a dp to turn the camera on and off.
-
-**NOTE**: tuya-local does not directly support video streaming from cameras.  Some cameras provide ONVIF or WebRTC compliant streams locally which you can use the relevant integrations to capture, others may be cloud-only.
-
 ### `climate`
 - **current_temperature** (optional, number) a dp that reports the current temperature.
 - **current_humidity** (optional, number) a dp that reports the current humidity (%).
@@ -696,9 +682,9 @@ Humidifer can also cover dehumidifiers (use class to specify which).
 - **code_type** (optional, accepts integers): a dp to set the type of code being sent. The current implementation only supports type `0`. This is only used when a separate **control** dp is also supplied, otherwise the parameter is included in the JSON sent to the **send** dp.
 
 ### `lawn_mower`
-- **activity** (required, string): a dp to report the current activity of the mower. Valid activities are `mowing`, `paused`, `docked`, `error`, `returning` (from LawnMowerActivities in https://github.com/home-assistant/core/blob/dev/homeassistant/components/lawn_mower/const.py). Any additional activities should be mapped to one of those, and exposed through an extra attribute or sensor entity that shows all the statuses that the mower is reporting.
+- **activity** (required, string): a dp to report the current activity of the mower. Valid activities are `mowing`, `paused`, `docked`, `idle`, `returning`, `error` (from LawnMowerActivities in https://github.com/home-assistant/core/blob/dev/homeassistant/components/lawn_mower/const.py). Any additional activities should be mapped to one of those, and exposed through an extra attribute or sensor entity that shows all the statuses that the mower is reporting.
 
-- **command** (required, string): a dp to send commands to the mower. Recognised commands are `start_mowing`, `pause` and `dock`. Any additional commands should be implemented via a `button` or `select` entity.
+- **command** (required, string): a dp to send commands to the mower. Recognised commands are `start_mowing`, `pause`, `stop` `dock`. Any additional commands should be implemented via a `button` or `select` entity.
 
 ### `light`
 - **switch** (optional, boolean): a dp to control the on/off state of the light
@@ -737,8 +723,6 @@ no information will be available about which specific credential was used to unl
 - **unlock_multi** (optional, integer): a dp to identify the multi-factor user that unlocked the lock.
 - **request_unlock** (optional, integer): a dp to signal that a request has been made to unlock, the value should indicate the time remaining for approval.
 - **approve_unlock** (optional, boolean): a dp to unlock the lock in response to a request.
-- **request_intercom** (optional, integer): a dp to signal that a request has been made via intercom to unlock, the value should indicate the time remaining for approval.
-- **approve_intercom** (optional, boolean): a dp to unlock the lock in response to an intercom request.
 - **code_unlock** (optional, base64): a dp to unlock the lock by giving an 8 digit code. This corresponds in the Tuya info to `remote_no_dp_key` and has a specific format. If not accompanied by **set_unlock_code**(below), then the 8 digit key assigned to user 1 must be sent to unlock (and optionally lock) the lock. This can generally be found in the Tuya developer portal logs after opening the lock with the app on first phone that was paired.
 - **set_unlock_code** (optional, base64): a dp that allows setting the 8 digit code at the same time as it is used in code_unlock, so the user does not need to enter an 8 digit number. This corresponds in the Tuya info to `remote_no_pd_setkey` and has a specific format. If this is supplied, the integration will simultaneously set a random code in slot 7, and use it to unlock the lock, so the user does not need to provide any code.
 - **jammed** (optional, boolean): a dp to signal that the lock is jammed.
