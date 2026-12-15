@@ -2,6 +2,7 @@
 
 ### Heaters
 
+- 4CE electric fireplace
 - Advanced Fires 1500 electric fireplace
 - Amantii Bespoke R1-2-AP1 and TRD Lumina fireplaces
 - Amberglo Media Wall fireplace
@@ -131,6 +132,7 @@
 - Daizuki heat pump
 - Della air conditioner
 - De'Longhi Pinguino portable air conditioner
+- Deye solar air conditioner
 - Duux Blizzard and North portable air conditioners
 - Eberg Cooly C35HD
 - Eberg Qubo Q40HD
@@ -186,6 +188,7 @@
 - TroniTechnik Hellnar Klimagerät
 - Trotec PAC-W 2600 SH heat pump
 - TruCool TC1160 air conditioner
+- Turbro Greenland GL14 RV air conditioner
 - Vaco Moby Blue 14 / Arrifana 16 portable heat pump
 - Vivax Cool ACP-12CH35REWI
 - Vivion 300123/4/5 air conditioners
@@ -349,13 +352,13 @@
 - ProWarm Touch Button S series underfloor heating controller
 - Psmart T436 thermostat
 - Rhino King XNW-AC 3-speed, Smart AC, H7 central HVAC thermostats
+- RTI-Tek T2G, T5E-WF thermostats
 - RYRA TYTE-D1 thermostat with energy monitoring
 - Sajun steam room
 - Salcar T9W thermostat _(likely also Tellur TSH02)_
 - Saswell C16 thermostat _(rebadged as Warmme, Klima and others)_
 - Saswell T29UTW thermostat
 - SimPal TY-130 thermostat switch
-- T5E-WF thermostat
 - Tellur thermostat
 - Teploluxe MCS350 thermostat
 - Tervix Pro Line thermostat
@@ -745,7 +748,7 @@
 - MatSee Plus bidirectional two channel clamp meter (multiple variants)
 - Meterk single phase clamp meter
 - MTY2 energy monitoring circuit breaker
-- Ourtop ATMS100133 energy meter
+- Ourtop ATMS100133 and ATMS100115 energy meters
 - Owon PC341 3 in 16 out clamp energy meter
 - Parkside PG/PMW-300 solar inverter
 - PC311-TY 2 phase power clamp meter
@@ -1124,6 +1127,7 @@ of device.
 - Airrobo P20 vacuum cleaner
 - Blaupunkt XBoost vacuum cleaner
 - Cecotec Conga 1970, X70, Z100 vacuum cleaners
+- eufy RoboVac 35C vacuum cleaner
 - Gadnic AC800 mopping vacuum cleaner
 - Horniture G20, Q6 Pro vacuum cleaners
 - iHome Autoac Nova vacuum cleaner
@@ -1348,6 +1352,7 @@ port and password.
 - Universal remote control with temperature and humidity sensors
 - S11+ IR/RF remote controller
 - Universal remote controller (must match by product id - report yours if not listed and it uses dps 201 and 202 only)
+- WL-IRT remote control with temperature and humidity sensors
 - Woox R7246 remote control with temperature and humidity sensors
 - YET YET6956WTR-B 240-930MHz RF 4 button controller
 
@@ -1389,6 +1394,7 @@ port and password.
 - Aquark Mr. Pure salt pool chlorinator
 - ASIP-0622 indoor planter
 - Bcetasy 18-in-1 air quality monitor
+- Bio-UV O'Clear Elite Connect pool controller
 - Boundless Brothers PA-210W gas alarm
 - Brennenstuhl WFD3050P PIR motion activated CCT spotlight
 - Bresser Smart 7-in-1 weather station
@@ -1411,8 +1417,10 @@ port and password.
 - EM3395TY-2 weather station
 - Emax EM3378 Weather Station (selling as Hiper P1 and other rebrands)
 - EPT ultrasonic 3m and TLC2404LS-WL 8m tank level sensor
+- Ergo Control standing desk
 - Eureka ERK-S62 adjustable desk
 - Goldair Platinum SleepSmart electric blanket
+- GoPool/GoPiscine IG1-1515VS pool pump
 - GratKit filament dryer
 - GZAIR radon gas detector
 - Haier Nayun NY-GS-04 combustible gas alarm
@@ -1448,7 +1456,7 @@ port and password.
 - Moes human presence sensor
 - Moes single outlet water timer
 - Moes smart wake up light alarm clock
-- Momcozy white noise machine (2 variants)
+- Momcozy DreamSync and 2 other sound machines
 - Mustool MT15/MT29 air quality box
 - Nedis WIFIPD10WT pill dispenser
 - Nedis WIFISA10CWT air quality monitor
