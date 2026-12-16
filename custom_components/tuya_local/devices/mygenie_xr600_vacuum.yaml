@@ -61,8 +61,6 @@ entities:
             value: cleaning
           - dps_val: base_charging
             value: docked
-          - dps_val: base_sleeping
-            value: docked
       - id: 8
         type: integer
         name: battery
@@ -70,6 +68,7 @@ entities:
       - id: 9
         type: string
         name: fan_speed
+        optional: true
         mapping:
           - dps_val: gentle
             value: gentle
@@ -84,9 +83,11 @@ entities:
       - id: 11
         type: boolean
         name: locate
+        optional: true
       - id: 12
         type: string
         name: direction_control
+        optional: true
         mapping:
           - dps_val: foward
             value: forward
@@ -103,19 +104,20 @@ entities:
         name: error
         readonly: true
   - entity: switch
-    translation_key: return_to_base
+    name: Return to base
     category: config
     dps:
       - id: 3
         type: boolean
         name: switch
   - entity: select
-    translation_key: water_level
+    name: Water level
     category: config
     dps:
       - id: 10
         type: string
         name: option
+        optional: true
         mapping:
           - dps_val: low
             value: low
@@ -126,12 +128,13 @@ entities:
           - dps_val: closed
             value: "off"
   - entity: select
-    translation_key: clean_efficiency
+    name: Clean efficiency
     category: config
     dps:
       - id: 155
         type: string
         name: option
+        optional: true
         mapping:
           - dps_val: fast
             value: fast
@@ -140,7 +143,19 @@ entities:
           - dps_val: careful
             value: careful
   - entity: sensor
-    translation_key: clean_time
+    name: Battery
+    class: battery
+    category: diagnostic
+    dps:
+      - id: 8
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+        readonly: true
+  - entity: sensor
+    name: Clean time
+    class: duration
     category: diagnostic
     dps:
       - id: 6
@@ -150,7 +165,8 @@ entities:
         class: measurement
         readonly: true
   - entity: sensor
-    translation_key: clean_area
+    name: Clean area
+    class: area
     category: diagnostic
     dps:
       - id: 7
@@ -160,7 +176,8 @@ entities:
         class: measurement
         readonly: true
   - entity: sensor
-    translation_key: edge_brush
+    name: Edge brush
+    class: duration
     category: diagnostic
     dps:
       - id: 17
@@ -168,9 +185,11 @@ entities:
         name: sensor
         unit: min
         class: measurement
+        optional: true
         readonly: true
   - entity: sensor
-    translation_key: main_brush
+    name: Main brush
+    class: duration
     category: diagnostic
     dps:
       - id: 19
@@ -178,9 +197,11 @@ entities:
         name: sensor
         unit: min
         class: measurement
+        optional: true
         readonly: true
   - entity: sensor
-    translation_key: filter
+    name: Filter
+    class: duration
     category: diagnostic
     dps:
       - id: 21
@@ -188,6 +209,16 @@ entities:
         name: sensor
         unit: min
         class: measurement
+        optional: true
+        readonly: true
+  - entity: sensor
+    name: IP address
+    category: diagnostic
+    dps:
+      - id: 148
+        type: string
+        name: sensor
+        optional: true
         readonly: true
   - entity: switch
     translation_key: do_not_disturb
@@ -196,22 +227,25 @@ entities:
       - id: 25
         type: boolean
         name: switch
+        optional: true
   - entity: switch
-    translation_key: carpet_boost
+    name: Carpet boost
     category: config
     dps:
       - id: 45
         type: boolean
         name: switch
+        optional: true
   - entity: switch
-    translation_key: y_mop
+    name: Y-mop
     category: config
     dps:
       - id: 149
         type: boolean
         name: switch
+        optional: true
   - entity: button
-    translation_key: empty_dustbin
+    name: Empty dustbin
     dps:
       - id: 38
         type: boolean
@@ -224,6 +258,7 @@ entities:
       - id: 26
         type: integer
         name: value
+        optional: true
         range:
           min: 0
           max: 10
